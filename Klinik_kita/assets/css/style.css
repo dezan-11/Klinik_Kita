@@ -117,7 +117,6 @@ html[data-theme="dark"] body {
 }
 
 body {
-    /* Latar belakang BUKAN putih, melainkan gradasi dinamis */
     background: linear-gradient(125deg, #c4b5fd 0%, #99f6e4 30%, #bae6fd 70%, #fbcfe8 100%);
     background-size: 300% 300%;
     animation: gradientMove 20s ease infinite;
@@ -128,6 +127,7 @@ body {
     position: relative;
     overflow-x: hidden;
     z-index: 0;
+    font-size: 16px;
 }
 
 /* Bola Cahaya (Ambient Orbs) Melayang di Belakang */
@@ -185,8 +185,8 @@ body::after {
     top: 0;
     z-index: 100;
     background: rgba(255, 255, 255, 0.6);
-    border-radius: 0 0 var(--radius-lg) var(--radius-lg); /* Melengkung di bawah */
-    margin: 0 10px; /* Sedikit mengambang */
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    margin: 0 10px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.05);
 }
 
@@ -204,6 +204,138 @@ body::after {
 /* =====================
    3. PERFECT BUTTONS
 ===================== */
+.navbar-menu {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    align-items: center;
+}
+
+.navbar-menu a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.navbar-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background: white;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 24px;
+    box-shadow: var(--glass-shadow);
+    border: 1px solid var(--glass-border);
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.hero-visual {
+    width: 480px;
+    height: 480px;
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 180px;
+    color: var(--primary);
+    box-shadow: 0 20px 40px rgba(15, 118, 110, 0.1);
+    transform: rotate(-5deg);
+    transition: transform 0.5s ease;
+}
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+}
+
+.doctor-card {
+    text-align: center;
+    padding: 40px 32px;
+}
+
+.doctor-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 auto 24px;
+    box-shadow: 0 8px 16px rgba(14, 165, 233, 0.3);
+}
+
+.doctor-card h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+.doctor-card p {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.step {
+    text-align: center;
+    padding: 8px;
+}
+
+.step-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 24px;
+    box-shadow: var(--glass-shadow);
+}
+
+.step-icon-primary { color: var(--primary); }
+.step-icon-secondary { color: var(--secondary); }
+.step-icon-accent { color: var(--accent); }
+
+.step h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.step p {
+    color: var(--text-muted);
+}
+
 .btn {
     padding: 14px 28px;
     border-radius: var(--radius-full);
@@ -350,3 +482,138 @@ table tbody tr:hover { background: rgba(255,255,255,0.6); }
 .alert { padding: 18px 24px; border-radius: var(--radius-md); font-size: 15px; margin-bottom: 24px; font-weight: 700; display: flex; align-items: center; gap: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.05); border: none; }
 .alert-danger { background: rgba(254, 226, 226, 0.95); color: #b91c1c; border-left: 6px solid #ef4444; }
 .alert-success { background: rgba(209, 250, 229, 0.95); color: #047857; border-left: 6px solid #10b981; }
+
+@media (max-width: 767px) {
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 14px 4%;
+        margin: 0 6px;
+    }
+
+    .navbar-brand {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .navbar-menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        list-style: none;
+    }
+
+    .navbar-menu li {
+        flex: 1 1 calc(33.333% - 8px);
+        min-width: 0;
+    }
+
+    .navbar-menu a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 8px 6px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.78);
+        font-size: 0.92rem;
+        box-shadow: 0 4px 10px rgba(15,23,42,0.04);
+    }
+
+    .navbar-actions {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .navbar-actions .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 12px 16px;
+    }
+
+    .hero {
+        padding: 64px 4% 48px;
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .hero-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(1.8rem, 6vw, 2.4rem);
+        line-height: 1.15;
+        margin-bottom: 14px;
+    }
+
+    .hero-text p {
+        font-size: 0.98rem;
+        margin-bottom: 22px;
+        max-width: 100%;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        padding: 13px 16px;
+    }
+
+    .hero-visual {
+        width: min(100%, 280px);
+        height: min(100vw, 280px);
+        font-size: 100px;
+    }
+
+    .section {
+        padding: 64px 4%;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+    }
+
+    .section-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 28px;
+    }
+
+    .doctor-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .doctor-card {
+        padding: 24px 18px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .step {
+        padding: 12px 6px;
+    }
+
+    .footer {
+        padding: 24px 4%;
+        font-size: 14px;
+    }
+}
+
